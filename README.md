@@ -10,6 +10,8 @@ Três projetos de Power BI sobre uma transportadora fictícia, a **TransVale Log
 
 Todos os dados são **100% fictícios**, gerados para este estudo. Nenhuma empresa, cliente ou pessoa real está representada.
 
+![Visão Geral](docs/img/3_visao_geral.png)
+
 ## Estrutura
 
 ```
@@ -19,6 +21,7 @@ projetos/                os mesmos projetos em formato PBIP (texto, versionável
   2_DAX/
   3_UX/
 TransVale_dados_brutos/  fontes brutas: 12 CSVs mensais de viagens, ocorrências e cadastros em Excel
+docs/img/                prints das páginas
 tema/                    tema de cores dos relatórios (TransVale_Neutro.json)
 ```
 
@@ -40,8 +43,11 @@ As fontes brutas foram montadas com os problemas típicos de sistemas reais, e o
 - **Cliente gravado com nomes diferentes.** Um de-para por nome padronizado, com `Table.Distinct` para o merge não duplicar viagens.
 - **BOM no cabeçalho dos CSVs**, removido na promoção de cabeçalhos.
 - **Peso vazio**, imputado pela mediana do mesmo tipo de veículo e marcado como imputado.
+- **Linhas descartadas com regra explícita:** id de viagem duplicado, viagem de teste (cliente fora do cadastro) e km zerado ou negativo.
 - **Combinação dos 12 arquivos mensais** a partir da pasta, com tipagem única.
 - **Problemas marcados em vez de apagados.** A tabela `QualidadeDados` conta o que foi corrigido ou descartado em cada regra e mostra o critério, não só o resultado. Ela alimenta a página Qualidade dos Dados.
+
+![Qualidade dos Dados](docs/img/1_qualidade_dos_dados.png)
 
 ## 2 · DAX
 
@@ -52,7 +58,7 @@ O modelo tem 59 medidas, organizadas em pastas de exibição: volume e receita, 
   - variação contra o mês anterior, em % e em pontos percentuais;
   - média móvel de 3 meses que considera só os meses com viagem.
 - **Ranking** de motoristas por OTD, com `RANKX` denso, e de clientes por faturamento.
-- **Curva ABC** de clientes, com participação acumulada.
+- **Pareto e curva ABC** de clientes, com participação acumulada.
 - **Simulação de preço do diesel** com parâmetro "e se", mostrando o impacto na margem em R$.
 - **Formatação condicional por medida:** cor e status do OTD.
 - **Colunas calculadas:**
@@ -63,6 +69,10 @@ O modelo tem 59 medidas, organizadas em pastas de exibição: volume e receita, 
   - situação da entrega;
   - faixa de atraso.
 - **Segurança em nível de linha (RLS):** a função "Gerente Varejo" vê apenas o segmento Varejo. Está no `.pbix`.
+
+![Financeiro](docs/img/2_financeiro.png)
+
+![Simulação do diesel](docs/img/2_simulacao_diesel.png)
 
 ### Estatística em DAX
 
@@ -78,6 +88,8 @@ A página Estatística aplica métodos estatísticos dentro do próprio modelo:
   - Com um filtro que deixa um dos grupos vazio, o teste fica em branco em vez de mostrar um valor sem sentido.
 - **Medidas robustas de atraso:** mediana de 4,2 h e P90 de 9,6 h, no lugar da média, que é distorcida pela cauda longa.
 
+![Estatística](docs/img/2_estatistica.png)
+
 ## 3 · UX
 
 - **Navegação por botões** e navegador de páginas.
@@ -89,3 +101,7 @@ A página Estatística aplica métodos estatísticos dentro do próprio modelo:
 - **Árvore de decomposição** para explorar esses cortes.
 - **Layout para celular** na Visão Geral.
 - **Tema próprio** de cores, aplicado aos 3 projetos.
+
+![Operação](docs/img/3_operacao.png)
+
+![Por que atrasa?](docs/img/3_por_que_atrasa.png)
