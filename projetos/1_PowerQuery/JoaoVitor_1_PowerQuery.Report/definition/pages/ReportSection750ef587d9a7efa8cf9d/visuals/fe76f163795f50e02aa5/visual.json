@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "fe76f163795f50e02aa5",
+  "position": {
+    "x": 16,
+    "y": 400,
+    "z": 3000,
+    "height": 304,
+    "width": 616,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Como os dados foram tratados",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Leitura: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "os 12 arquivos mensais entram pela pasta. Três formatos de data e decimal com vírgula ou ponto são convertidos pelas funções fnDataHora e fnNumero, sem depender da configuração regional.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Duplicadas: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "quando o mesmo id_viagem aparece mais de uma vez, fica só a primeira ocorrência.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Viagens de teste: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "cliente que não existe no de-para de clientes é descartado.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "KM zerado ou negativo: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "distância impossível, a linha sai do modelo.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Placa sem cadastro: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "as placas são padronizadas (maiúsculas, sem hífen nem espaço) antes do cruzamento com a frota, e por isso nenhuma ficou sem cadastro.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Peso vazio: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "preenchido com a mediana do mesmo tipo de veículo, e a viagem fica marcada em peso_imputado.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection750ef587d9a7efa8cf9d",
+  "displayName": "Qualidade dos Dados",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

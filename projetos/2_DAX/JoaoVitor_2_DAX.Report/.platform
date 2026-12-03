@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "JoaoVitor_2_DAX"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "db1bf866-7c70-42f9-aabb-5e97dc11834d"
+  }
+}

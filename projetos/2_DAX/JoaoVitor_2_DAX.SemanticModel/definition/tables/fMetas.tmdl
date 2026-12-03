@@ -1,0 +1,48 @@
+table fMetas
+	lineageTag: da9b6180-8b38-5e8d-a147-93dba9d64edd
+
+	column segmento
+		dataType: string
+		lineageTag: 5106552b-5b06-5830-ba86-8fbb4345bcdc
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ff35ba9b-9635-581b-99bf-dbc2389cea8a
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta
+		dataType: decimal
+		formatString: \R\$ #,0
+		lineageTag: dca42956-6394-5c22-9c0f-1a5961737a05
+		summarizeBy: sum
+		sourceColumn: meta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fMetas = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+				    Aba      = Fonte{[Item = "Metas_Faturamento", Kind = "Sheet"]}[Data],
+				    Longo    = Table.UnpivotOtherColumns(Aba, {"segmento"}, "mes", "meta"),
+				    Data     = Table.AddColumn(Longo, "data", each
+				                   #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
+				    Tipos    = Table.TransformColumnTypes(Data, {{"segmento", type text}, {"meta", Currency.Type}}),
+				    Sel      = Table.SelectColumns(Tipos, {"segmento", "data", "meta"})
+				in
+				    Sel
+
+	annotation PBI_ResultType = Table
+

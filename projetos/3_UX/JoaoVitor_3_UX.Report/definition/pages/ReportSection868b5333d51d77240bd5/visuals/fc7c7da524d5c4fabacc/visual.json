@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "fc7c7da524d5c4fabacc",
+  "position": {
+    "x": 648,
+    "y": 212,
+    "z": 8000,
+    "height": 492,
+    "width": 616,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "id_viagem"
+                }
+              },
+              "queryRef": "fViagens.id_viagem",
+              "nativeQueryRef": "id_viagem",
+              "displayName": "Viagem"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "data"
+                }
+              },
+              "queryRef": "fViagens.data",
+              "nativeQueryRef": "data",
+              "displayName": "Data"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dRota"
+                    }
+                  },
+                  "Property": "rota"
+                }
+              },
+              "queryRef": "dRota.rota",
+              "nativeQueryRef": "rota",
+              "displayName": "Rota"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "Situação da Entrega"
+                }
+              },
+              "queryRef": "fViagens.Situação da Entrega",
+              "nativeQueryRef": "Situação da Entrega",
+              "displayName": "Situação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "atraso_horas"
+                }
+              },
+              "queryRef": "fViagens.atraso_horas",
+              "nativeQueryRef": "atraso_horas",
+              "displayName": "Atraso (h)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fViagens"
+                  }
+                },
+                "Property": "data"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Viagens do motorista'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

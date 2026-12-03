@@ -1,0 +1,27 @@
+table 'Variação Diesel'
+	lineageTag: 7fc8c89d-d435-53df-a123-090e6dcd3c1b
+
+	measure 'Valor de Variação Diesel' = SELECTEDVALUE ( 'Variação Diesel'[Variação Diesel], 0 )
+		formatString: 0%;-0%;0%
+		lineageTag: ad8ab710-e808-53bd-87a0-a7bc4e94897f
+
+	column 'Variação Diesel'
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: ae07156b-cfe7-5d91-a163-541db7fe8c4d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Variação Diesel' = calculated
+		mode: import
+		source = GENERATESERIES ( -0.2, 0.3, 0.05 )
+
+	annotation PBI_Id = 7fc8c89dd43553dfa123090e6dcd3c1b
+

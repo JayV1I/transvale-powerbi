@@ -1,0 +1,68 @@
+table dRota
+	lineageTag: 4aed6a4b-3a95-520e-910d-294a5e79b041
+
+	column id_rota
+		dataType: string
+		lineageTag: 054a08fc-8cba-5668-ab37-0216a5019a6f
+		summarizeBy: none
+		sourceColumn: id_rota
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 2e059c0e-36a0-5429-acbb-7a26cfb4d0ff
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column destino
+		dataType: string
+		lineageTag: 75d322a1-bf35-5ba6-ab63-e2d8f007fc12
+		summarizeBy: none
+		sourceColumn: destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column km_referencia
+		dataType: int64
+		formatString: 0
+		lineageTag: da1e33e6-f92a-5430-802e-f19630d50689
+		summarizeBy: none
+		sourceColumn: km_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao_destino
+		dataType: string
+		lineageTag: 09eddb23-1adf-59f0-a80c-71c55e494471
+		summarizeBy: none
+		sourceColumn: regiao_destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column rota
+		dataType: string
+		lineageTag: 1197592c-d1e4-50ea-9b88-fd9be6cb779a
+		summarizeBy: none
+		sourceColumn: rota
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dRota = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+				    Aba      = Fonte{[Item = "Rotas", Kind = "Sheet"]}[Data],
+				    Tipos    = Table.TransformColumnTypes(Aba, {
+				                   {"id_rota", type text}, {"origem", type text}, {"destino", type text},
+				                   {"km_referencia", Int64.Type}, {"regiao_destino", type text}}),
+				    Nome     = Table.AddColumn(Tipos, "rota", each [origem] & " → " & [destino], type text)
+				in
+				    Nome
+
+	annotation PBI_ResultType = Table
+

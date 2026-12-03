@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "db39e3b56ecd9141381b",
+  "position": {
+    "x": 792,
+    "y": 92,
+    "z": 3000,
+    "height": 612,
+    "width": 472,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "decompositionTreeVisual",
+    "query": {
+      "queryState": {
+        "Analyze": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa de Atraso %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa de Atraso %",
+              "nativeQueryRef": "Taxa de Atraso %"
+            }
+          ]
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "turno"
+                }
+              },
+              "queryRef": "fViagens.turno",
+              "nativeQueryRef": "turno"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "Faixa de Distância"
+                }
+              },
+              "queryRef": "fViagens.Faixa de Distância",
+              "nativeQueryRef": "Faixa de Distância"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fViagens"
+                    }
+                  },
+                  "Property": "tipo_veiculo"
+                }
+              },
+              "queryRef": "fViagens.tipo_veiculo",
+              "nativeQueryRef": "tipo_veiculo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dVeiculo"
+                    }
+                  },
+                  "Property": "faixa_idade"
+                }
+              },
+              "queryRef": "dVeiculo.faixa_idade",
+              "nativeQueryRef": "faixa_idade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dVeiculo"
+                    }
+                  },
+                  "Property": "rastreador"
+                }
+              },
+              "queryRef": "dVeiculo.rastreador",
+              "nativeQueryRef": "rastreador"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dMotorista"
+                    }
+                  },
+                  "Property": "Faixa de Experiência"
+                }
+              },
+              "queryRef": "dMotorista.Faixa de Experiência",
+              "nativeQueryRef": "Faixa de Experiência"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dRota"
+                    }
+                  },
+                  "Property": "regiao_destino"
+                }
+              },
+              "queryRef": "dRota.regiao_destino",
+              "nativeQueryRef": "regiao_destino"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "tree": [
+        {
+          "properties": {
+            "effectiveBarsPerLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "7L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Árvore de decomposição · clique no + para abrir'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

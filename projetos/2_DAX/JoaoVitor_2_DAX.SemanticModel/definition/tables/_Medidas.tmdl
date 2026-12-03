@@ -1,0 +1,413 @@
+table _Medidas
+	lineageTag: 0878d25f-24f3-5f70-ba12-b73e7dbf9ed2
+
+	measure Viagens = COUNTROWS ( fViagens )
+		formatString: #,0
+		displayFolder: 1. Volume e Receita
+		lineageTag: ed6bccee-317e-5de6-af60-b720a668be2f
+
+	measure Faturamento = SUM ( fViagens[valor_frete] )
+		formatString: \R\$ #,0
+		displayFolder: 1. Volume e Receita
+		lineageTag: 856fbe5e-7026-51f5-a908-fac616e4cc1b
+
+	measure 'KM Rodado' = SUM ( fViagens[km_rodado] )
+		formatString: #,0
+		displayFolder: 1. Volume e Receita
+		lineageTag: 8770d5e3-f332-527a-86b7-9e0bfbd9273c
+
+	measure Toneladas = DIVIDE ( SUM ( fViagens[peso_kg] ), 1000 )
+		formatString: #,0.0
+		displayFolder: 1. Volume e Receita
+		lineageTag: 0673d8d8-e5de-53c8-af74-45cb195464d9
+
+	measure 'Ticket Médio' = DIVIDE ( [Faturamento], [Viagens] )
+		formatString: \R\$ #,0
+		displayFolder: 1. Volume e Receita
+		lineageTag: 229d6d41-5275-5ce0-a31f-108444b2d6e0
+
+	measure 'Custo Variável' = SUM ( fViagens[custo_variavel] )
+		formatString: \R\$ #,0
+		displayFolder: 2. Custos e Margem
+		lineageTag: e5fd88f7-7f89-5fc6-9526-de658844c9bf
+
+	measure 'Custo Ocorrências' = SUM ( fOcorrencias[custo_ocorrencia] )
+		formatString: \R\$ #,0
+		displayFolder: 2. Custos e Margem
+		lineageTag: 63505198-48e7-53d4-b877-dc4bb4c35fae
+
+	measure 'Custo Total' = [Custo Variável] + [Custo Ocorrências]
+		formatString: \R\$ #,0
+		displayFolder: 2. Custos e Margem
+		lineageTag: d56ceb37-a575-5416-9c9d-f8c69668cbe6
+
+	measure Margem = [Faturamento] - [Custo Total]
+		formatString: \R\$ #,0
+		displayFolder: 2. Custos e Margem
+		lineageTag: 7f385ac4-1669-5902-ba2a-a20624eea7c8
+
+	measure 'Margem %' = DIVIDE ( [Margem], [Faturamento] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Custos e Margem
+		lineageTag: d741c9cc-5b48-5b5f-9943-c596d95a618c
+
+	measure 'Custo por KM' = DIVIDE ( [Custo Total], [KM Rodado] )
+		formatString: \R\$ #,0.00
+		displayFolder: 2. Custos e Margem
+		lineageTag: 2e7bfba7-60d1-58c2-bfe3-dae975f6805c
+
+	measure 'Diesel por 100 km (L)' = DIVIDE ( SUM ( fViagens[litros_diesel] ), [KM Rodado] ) * 100
+		formatString: #,0.0
+		displayFolder: 2. Custos e Margem
+		lineageTag: e371e6b2-04ad-55c5-8a2c-1adc469f071d
+
+	measure Entregues = CALCULATE ( [Viagens], fViagens[status] = "Entregue" )
+		formatString: #,0
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 3ce08d5a-8d56-504d-b56c-50ed742009e5
+
+	measure 'Entregues no Prazo' = CALCULATE ( [Viagens], fViagens[status] = "Entregue", fViagens[no_prazo] = TRUE () )
+		formatString: #,0
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 3b91dbdd-21e5-580a-aa9a-da9d188db174
+
+	measure 'OTD %' = DIVIDE ( [Entregues no Prazo], [Entregues] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Nível de Serviço
+		lineageTag: f2b2828c-3aa4-5f48-beb4-7d642aca61ec
+
+	measure 'Taxa de Atraso %' = 1 - [OTD %]
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 8aef004c-1eb5-58cb-9bf8-b2b75b6b00ec
+
+	measure 'Atraso Médio (h)' = CALCULATE ( AVERAGE ( fViagens[atraso_horas] ), fViagens[atraso_horas] > 0 )
+		formatString: #,0.0
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 37856799-3854-502d-96d1-2a148337ca95
+
+	measure 'Fora do SLA' = CALCULATE ( [Viagens], fViagens[Situação da Entrega] = "Atraso fora do SLA" )
+		formatString: #,0
+		displayFolder: 3. Nível de Serviço
+		lineageTag: d5503709-7928-5ae3-9b10-b4fc3acc0609
+
+	measure 'Ocupação Média %' = AVERAGE ( fViagens[Ocupação da Carga %] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 3c21ccb7-4b45-53ad-b1f9-a5ed60b81806
+
+	measure 'Viagens com Ocorrência' = DISTINCTCOUNT ( fOcorrencias[id_viagem] )
+		formatString: #,0
+		displayFolder: 3. Nível de Serviço
+		lineageTag: ddff0ecb-ed7f-5434-ad0b-c6a654c39b5b
+
+	measure 'Taxa de Ocorrência %' = DIVIDE ( [Viagens com Ocorrência], [Viagens] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 4a418cca-6784-556d-ad82-93112161fbf0
+
+	measure 'Cor OTD' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [OTD %] ), "#9AA0A6",
+			    [OTD %] >= 0.90, "#1E8E3E",
+			    [OTD %] >= 0.85, "#F9AB00",
+			    "#D93025"
+			)
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 523c76da-34c9-594f-81ff-eae480e00572
+
+	/// ponto de status: a cor vem da medida Cor OTD (formatação condicional da fonte)
+	measure 'Status OTD' = IF ( NOT ISBLANK ( [OTD %] ), "●" )
+		displayFolder: 3. Nível de Serviço
+		lineageTag: 2b0c5d1e-7a41-4e1f-9c55-3f6a1b2d8e01
+
+	/// cascata: entrada positiva e descartes negativos; o total da cascata são as linhas válidas
+	measure 'Linhas na Cascata' =
+			SUMX (
+			    QualidadeDados,
+			    SWITCH (
+			        QualidadeDados[Tratamento],
+			        "Entrada", QualidadeDados[Linhas],
+			        "Descartada", - QualidadeDados[Linhas]
+			    )
+			)
+		formatString: #,0
+		displayFolder: 0. Qualidade dos Dados
+		lineageTag: 2b0c5d1e-7a41-4e1f-9c55-3f6a1b2d8e02
+
+	measure 'Faturamento Mês Anterior' = CALCULATE ( [Faturamento], DATEADD ( dCalendario[Data], -1, MONTH ) )
+		formatString: \R\$ #,0
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: b01df565-d3d6-5ebb-b2f3-31e0545a3884
+
+	measure 'Variação MoM %' = DIVIDE ( [Faturamento] - [Faturamento Mês Anterior], [Faturamento Mês Anterior] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: fea5bfdf-7467-530f-8c2f-dc1d009d5d18
+
+	/// texto do cartão: a variação só faz sentido com um mês escolhido
+	measure 'Variação MoM · texto' =
+			IF (
+			    HASONEVALUE ( dCalendario[Ano-Mês] ) && NOT ISBLANK ( [Variação MoM %] ),
+			    FORMAT ( [Variação MoM %], "+0.0%;-0.0%" ) & " vs mês anterior",
+			    "escolha um mês para ver a variação"
+			)
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: 2b0c5d1e-7a41-4e1f-9c55-3f6a1b2d8e04
+
+	measure 'Faturamento Acumulado Ano' = TOTALYTD ( [Faturamento], dCalendario[Data] )
+		formatString: \R\$ #,0
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: b8251350-e210-515b-bac2-43a5fe5b9614
+
+	measure 'Faturamento Média Móvel 3M' =
+			VAR fim = MAX ( dCalendario[Data] )
+			VAR periodo = DATESINPERIOD ( dCalendario[Data], fim, -3, MONTH )
+			VAR meses =
+			    // meses da janela que tiveram viagem (no começo da série a janela tem menos de 3)
+			    CALCULATE ( COUNTROWS ( SUMMARIZE ( fViagens, dCalendario[Ano-Mês Ordem] ) ), periodo )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Faturamento], periodo ), meses )
+		formatString: \R\$ #,0
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: 74b0834c-3758-545f-ae46-d9cc0578d363
+
+	measure 'OTD % Mês Anterior' = CALCULATE ( [OTD %], DATEADD ( dCalendario[Data], -1, MONTH ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: 310661d8-82ac-5d67-bb48-76106fa75c1a
+
+	measure 'Variação OTD (p.p.)' = ( [OTD %] - [OTD % Mês Anterior] ) * 100
+		formatString: #,0.0
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: 5557e20e-7d24-5580-9300-f5aa6da4f29c
+
+	measure 'Meta Faturamento' = SUM ( fMetas[meta] )
+		formatString: \R\$ #,0
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: bc927e0d-4c86-517b-a90e-a216a7b06f05
+
+	measure 'Atingimento da Meta %' = DIVIDE ( [Faturamento], [Meta Faturamento] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. Inteligência de Tempo
+		lineageTag: c3f73946-ef44-5c1f-9e1f-c36f508048c4
+
+	measure 'Ranking Motorista (OTD)' =
+			IF (
+			    HASONEVALUE ( dMotorista[id_motorista] ),
+			    RANKX ( ALLSELECTED ( dMotorista ), [OTD %],, DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: d3d98f60-ec9a-5b18-afc6-ca85ceea5a87
+
+	measure 'Ranking Cliente (Faturamento)' =
+			IF (
+			    HASONEVALUE ( dCliente[id_cliente] ),
+			    RANKX ( ALLSELECTED ( dCliente ), [Faturamento],, DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 14e28f61-6d54-59ac-ab8e-d236cba988b7
+
+	measure 'Participação no Faturamento %' = DIVIDE ( [Faturamento], CALCULATE ( [Faturamento], ALLSELECTED ( dCliente ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 394ab738-2d5f-5ab5-9a33-ba152208adf2
+
+	measure '% Acumulado ABC' =
+			VAR fatAtual = [Faturamento]
+			VAR acumulado =
+			    SUMX (
+			        FILTER ( ALLSELECTED ( dCliente ), [Faturamento] >= fatAtual ),
+			        [Faturamento]
+			    )
+			RETURN
+			    DIVIDE ( acumulado, CALCULATE ( [Faturamento], ALLSELECTED ( dCliente ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 19da1319-1fc1-58dc-a216-d589784a51b3
+
+	measure 'Classe ABC' =
+			VAR p = [% Acumulado ABC]
+			RETURN
+			    IF ( HASONEVALUE ( dCliente[id_cliente] ),
+			        SWITCH ( TRUE (), p <= 0.8, "A", p <= 0.95, "B", "C" ) )
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 492eb9fc-42d6-5512-9c46-04b3ca06ec46
+
+	measure 'Custo Diesel Simulado' = SUM ( fViagens[custo_combustivel] ) * ( 1 + [Valor de Variação Diesel] )
+		formatString: \R\$ #,0
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 4dd4f3ba-ece4-5244-89d7-6c3f01d7411e
+
+	measure 'Margem Simulada' = [Faturamento] - ( [Custo Diesel Simulado] + SUM ( fViagens[custo_pedagio] ) + [Custo Ocorrências] )
+		formatString: \R\$ #,0
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 7bc58f07-5530-5913-9a34-1f53f143c811
+
+	measure 'Margem Simulada %' = DIVIDE ( [Margem Simulada], [Faturamento] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: aa645973-82da-5211-b931-d653814df1af
+
+	measure 'Impacto na Margem (R$)' = [Margem Simulada] - [Margem]
+		formatString: \R\$ #,0
+		displayFolder: 5. Ranking e Simulação
+		lineageTag: 8ea08298-167c-5274-9dcd-b6b1ac6894b6
+
+	measure 'Reg · R²' = MAX ( tRegressaoCusto[CoefficientOfDetermination] )
+		formatString: 0.000
+		displayFolder: 6. Estatística
+		lineageTag: 746e6463-3844-5e84-9398-91119b288f9d
+
+	measure 'Reg · R$ por km' = MAX ( tRegressaoCusto[Slope1] )
+		formatString: \R\$ #,0.00
+		displayFolder: 6. Estatística
+		lineageTag: 53b75259-be15-5212-b935-58d0676e19bc
+
+	measure 'Reg · R$ por tonelada' = MAX ( tRegressaoCusto[Slope2] ) * 1000
+		formatString: \R\$ #,0.00
+		displayFolder: 6. Estatística
+		lineageTag: f14f0cfb-2ae4-5778-ae25-29e4454cb014
+
+	measure 'Reg · Intercepto' = MAX ( tRegressaoCusto[Intercept] )
+		formatString: \R\$ #,0.00
+		displayFolder: 6. Estatística
+		lineageTag: 8c0985a0-b9b9-50d7-8490-54e5420969fc
+
+	measure 'Reg · t km' = DIVIDE ( MAX ( tRegressaoCusto[Slope1] ), MAX ( tRegressaoCusto[StandardErrorSlope1] ) )
+		formatString: #,0.0
+		displayFolder: 6. Estatística
+		lineageTag: a053a7f1-5274-5efd-8724-d39bdd1d4819
+
+	measure 'Reg · t peso' = DIVIDE ( MAX ( tRegressaoCusto[Slope2] ), MAX ( tRegressaoCusto[StandardErrorSlope2] ) )
+		formatString: #,0.0
+		displayFolder: 6. Estatística
+		lineageTag: 2866bf73-378d-5341-a689-522e9a3867cf
+
+	measure 'Reg · Conclusão' =
+			VAR tk = [Reg · t km]
+			VAR tp = [Reg · t peso]
+			RETURN
+			    "Distância " & IF ( ABS ( tk ) > 1.96, "significativa", "não significativa" )
+			        & " (t = " & FORMAT ( tk, "0.0" ) & ") · Peso "
+			        & IF ( ABS ( tp ) > 1.96, "significativo", "não significativo" )
+			        & " (t = " & FORMAT ( tp, "0.0" ) & ")"
+		displayFolder: 6. Estatística
+		lineageTag: 73268bd9-9bd3-5d48-9ec4-7a6701f3a2b3
+
+	measure 'Reg · Custo Previsto' =
+			VAR a = MAX ( tRegressaoCusto[Intercept] )
+			VAR b1 = MAX ( tRegressaoCusto[Slope1] )
+			VAR b2 = MAX ( tRegressaoCusto[Slope2] )
+			RETURN
+			    SUMX ( fViagens, a + b1 * fViagens[km_rodado] + b2 * fViagens[peso_kg] )
+		formatString: \R\$ #,0
+		displayFolder: 6. Estatística
+		lineageTag: 3ad640f3-7b6e-57e0-85c3-002ee0ea4ee2
+
+	measure 'Reg · Resíduo' = [Custo Variável] - [Reg · Custo Previsto]
+		formatString: \R\$ #,0
+		displayFolder: 6. Estatística
+		lineageTag: dad2d08e-9a81-51ca-aa87-d6d8a50b7a3b
+
+	measure 'Viagens com Custo Anômalo' =
+			VAR a = MAX ( tRegressaoCusto[Intercept] )
+			VAR b1 = MAX ( tRegressaoCusto[Slope1] )
+			VAR b2 = MAX ( tRegressaoCusto[Slope2] )
+			VAR se = MAX ( tRegressaoCusto[StandardError] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            fViagens,
+			            fViagens[status] = "Entregue"
+			                && fViagens[custo_variavel] - ( a + b1 * fViagens[km_rodado] + b2 * fViagens[peso_kg] ) > 2 * se
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 6. Estatística
+		lineageTag: 2442b262-4bf6-5a51-abea-619f9904a789
+
+	measure 'Teste · Atraso Noite %' = CALCULATE ( [Taxa de Atraso %], fViagens[turno] = "Noite" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. Estatística
+		lineageTag: 142146cf-d8c3-50c1-a3fa-83fcdbc8692f
+
+	measure 'Teste · Atraso Dia %' = CALCULATE ( [Taxa de Atraso %], fViagens[turno] <> "Noite" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. Estatística
+		lineageTag: 5adcf43b-63ff-5849-b923-8982cd528854
+
+	measure 'Teste · z' =
+			VAR n1 = CALCULATE ( [Entregues], fViagens[turno] = "Noite" )
+			VAR n2 = CALCULATE ( [Entregues], fViagens[turno] <> "Noite" )
+			VAR x1 = n1 - CALCULATE ( [Entregues no Prazo], fViagens[turno] = "Noite" )
+			VAR x2 = n2 - CALCULATE ( [Entregues no Prazo], fViagens[turno] <> "Noite" )
+			VAR p1 = DIVIDE ( x1, n1 )
+			VAR p2 = DIVIDE ( x2, n2 )
+			VAR p = DIVIDE ( x1 + x2, n1 + n2 )
+			// com filtro que esvazia um dos grupos (ou sem nenhum atraso) o teste não se aplica: fica em branco
+			VAR ep =
+			    IF ( n1 > 0 && n2 > 0, SQRT ( p * ( 1 - p ) * ( 1 / n1 + 1 / n2 ) ) )
+			RETURN
+			    IF ( ep > 0, DIVIDE ( p1 - p2, ep ) )
+		formatString: 0.00
+		displayFolder: 6. Estatística
+		lineageTag: 84bd4dd5-65f3-50d7-93db-aea7c8d97e64
+
+	measure 'Teste · p-valor' =
+			VAR z = [Teste · z]
+			RETURN
+			    IF ( NOT ISBLANK ( z ), 2 * ( 1 - NORM.S.DIST ( ABS ( z ), TRUE () ) ) )
+		formatString: 0.0000
+		displayFolder: 6. Estatística
+		lineageTag: b70c760e-18da-52ac-9fbf-20df4e247a6d
+
+	measure 'Teste · Conclusão' =
+			VAR z = [Teste · z]
+			VAR pv = [Teste · p-valor]
+			VAR ptxt = IF ( pv < 0.0001, "p < 0,0001", "p = " & FORMAT ( pv, "0.0000" ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( z ), "Amostra insuficiente para o teste com este filtro",
+			        pv < 0.05 && z > 0, "Rejeita H0: a noite atrasa mais (" & ptxt & ")",
+			        pv < 0.05, "Rejeita H0: a noite atrasa menos (" & ptxt & ")",
+			        "Não rejeita H0: sem diferença significativa (" & ptxt & ")"
+			    )
+		displayFolder: 6. Estatística
+		lineageTag: fdec9cdd-a8f3-55eb-a3ed-da2a67ea6117
+
+	measure 'Atraso Mediano (h)' = CALCULATE ( MEDIAN ( fViagens[atraso_horas] ), fViagens[atraso_horas] > 0 )
+		formatString: #,0.0
+		displayFolder: 6. Estatística
+		lineageTag: a0cdcda3-0a49-58e6-a40b-731e89709c5d
+
+	measure 'Atraso P90 (h)' = CALCULATE ( PERCENTILE.INC ( fViagens[atraso_horas], 0.9 ), fViagens[atraso_horas] > 0 )
+		formatString: #,0.0
+		displayFolder: 6. Estatística
+		lineageTag: 7f54c499-7335-593e-9aaa-60fb5d7446ee
+
+	column Coluna1
+		dataType: string
+		isHidden
+		lineageTag: 71e95a8f-42d7-5cee-8877-a4ddb4bbc229
+		summarizeBy: none
+		sourceColumn: Coluna1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Coluna1 = text], {})
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+

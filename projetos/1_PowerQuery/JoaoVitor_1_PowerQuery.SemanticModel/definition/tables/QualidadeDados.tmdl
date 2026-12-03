@@ -1,0 +1,72 @@
+table QualidadeDados
+	lineageTag: 153d125d-b784-5bc0-b50d-fdd15dbc1346
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 9140746b-222d-5ef3-9552-12999993015f
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regra
+		dataType: string
+		lineageTag: cc05120a-b87b-5cb4-8cbc-16749831805e
+		summarizeBy: none
+		sourceColumn: Regra
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Linhas
+		dataType: int64
+		formatString: #,0
+		lineageTag: d3f97b1c-968a-5ca6-b79d-f21c50045304
+		summarizeBy: sum
+		sourceColumn: Linhas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tratamento
+		dataType: string
+		lineageTag: c359c4e1-d821-5889-a0e8-3a74aeb8e67c
+		summarizeBy: none
+		sourceColumn: Tratamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% do total'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e01c96f4-b8e4-5f31-9630-ffd5328df9bc
+		summarizeBy: sum
+		sourceColumn: % do total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QualidadeDados = m
+		mode: import
+		queryGroup: Qualidade
+		source =
+				// Conta o que foi corrigido ou descartado em cada regra, a partir das
+				// marcações de Viagens_Bruto. Mostra o critério, não só o resultado.
+				let
+				    B        = Viagens_Bruto,
+				    Total    = Table.RowCount(B),
+				    Linhas   = {
+				        {1, "Linhas lidas dos 12 arquivos",          Total,                                                        "Entrada"},
+				        {2, "Duplicadas (mesmo id_viagem)",           Table.RowCount(Table.SelectRows(B, each [flag_duplicada])),   "Descartada"},
+				        {3, "Viagens de teste (cliente inexistente)", Table.RowCount(Table.SelectRows(B, each [flag_teste] and not [flag_duplicada])), "Descartada"},
+				        {4, "KM zerado ou negativo",                  Table.RowCount(Table.SelectRows(B, each [flag_km_invalido] and not [flag_duplicada] and not [flag_teste])), "Descartada"},
+				        {5, "Placa sem cadastro",                     Table.RowCount(Table.SelectRows(B, each [flag_placa_sem_cadastro] and not [flag_duplicada] and not [flag_teste] and not [flag_km_invalido])), "Descartada"},
+				        {6, "Peso vazio (preenchido pela mediana do tipo de veículo)", Table.RowCount(Table.SelectRows(fViagens, each [peso_imputado])), "Corrigida"},
+				        {7, "Linhas válidas no modelo",               Table.RowCount(fViagens),                                     "Saída"}
+				    },
+				    Tabela   = #table(type table [Ordem = Int64.Type, Regra = text, Linhas = Int64.Type, Tratamento = text], Linhas),
+				    Pct      = Table.AddColumn(Tabela, "% do total", each [Linhas] / Total, Percentage.Type)
+				in
+				    Pct
+
+	annotation PBI_ResultType = Table
+

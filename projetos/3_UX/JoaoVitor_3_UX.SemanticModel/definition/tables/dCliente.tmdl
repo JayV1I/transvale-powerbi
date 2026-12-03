@@ -1,0 +1,59 @@
+table dCliente
+	lineageTag: f1f5023c-4958-560b-9f1d-6857711b37eb
+
+	column id_cliente
+		dataType: string
+		lineageTag: f0470583-fe5d-50b6-a85d-b95f4df29bae
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social
+		dataType: string
+		lineageTag: 88ef2bdf-7ca6-5252-b6f1-87b11545cb55
+		summarizeBy: none
+		sourceColumn: razao_social
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: d58650cc-3215-5af9-8d46-64372da7c257
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 9d2e1770-b2dd-557d-ad8f-fcf0df957c57
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_horas_tolerancia
+		dataType: int64
+		formatString: 0
+		lineageTag: f82da521-4fca-5383-a1e6-700e04dc4e67
+		summarizeBy: none
+		sourceColumn: sla_horas_tolerancia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCliente = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+				    Aba      = Fonte{[Item = "Clientes", Kind = "Sheet"]}[Data],
+				    Tipos    = Table.TransformColumnTypes(Aba, {
+				                   {"id_cliente", type text}, {"razao_social", type text}, {"segmento", type text},
+				                   {"cidade", type text}, {"sla_horas_tolerancia", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

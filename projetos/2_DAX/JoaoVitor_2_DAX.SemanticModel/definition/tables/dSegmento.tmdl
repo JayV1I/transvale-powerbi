@@ -1,0 +1,25 @@
+table dSegmento
+	lineageTag: 9b9dd3e2-65ef-5e21-98d7-99709bd012cf
+
+	column segmento
+		dataType: string
+		lineageTag: 696231b2-0bef-58c8-9b38-1bfbd7578ee6
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dSegmento = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+				    Aba      = Fonte{[Item = "Clientes", Kind = "Sheet"]}[Data],
+				    Seg      = Table.Distinct(Table.SelectColumns(Aba, {"segmento"})),
+				    Tipo     = Table.TransformColumnTypes(Seg, {{"segmento", type text}})
+				in
+				    Tipo
+
+	annotation PBI_ResultType = Table
+

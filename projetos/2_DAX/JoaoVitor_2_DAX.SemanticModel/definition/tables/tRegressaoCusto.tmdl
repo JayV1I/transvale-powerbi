@@ -1,0 +1,121 @@
+table tRegressaoCusto
+	lineageTag: 083cbabc-0478-5202-9a61-c7223415de2e
+
+	column Slope1
+		dataType: double
+		lineageTag: 9ba41466-8d12-54c5-aa2a-6c9f4484dfb6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Slope1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Slope2
+		dataType: double
+		lineageTag: af6cb596-edc5-5fb8-bf40-47465ed9045f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Slope2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intercept
+		dataType: double
+		lineageTag: 407250d9-ef29-543c-bd2e-cd344f8be846
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Intercept]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardErrorSlope1
+		dataType: double
+		lineageTag: f6f9a5d2-7614-5a86-a0bc-18e22d0c79fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardErrorSlope1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardErrorSlope2
+		dataType: double
+		lineageTag: b236b38b-1a31-52ac-b049-fb605e9583f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardErrorSlope2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardErrorIntercept
+		dataType: double
+		lineageTag: 24c50f30-961b-51da-a49a-1e40079ab561
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardErrorIntercept]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoefficientOfDetermination
+		dataType: double
+		lineageTag: 2b2cf8df-a1c9-5caa-b18d-ec55bbf87563
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CoefficientOfDetermination]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardError
+		dataType: double
+		lineageTag: 819bcca3-a4e0-5e92-99f5-f1385d2a27fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StandardError]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FStatistic
+		dataType: double
+		lineageTag: 034f6fd6-c029-5cdc-aca7-84c98ce9ea4d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FStatistic]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DegreesOfFreedom
+		dataType: int64
+		lineageTag: 44d4d581-d7b2-5967-9a6e-68f5e2b49550
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DegreesOfFreedom]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegressionSumOfSquares
+		dataType: double
+		lineageTag: 86d26b3f-529b-5726-a978-96d57366b8eb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RegressionSumOfSquares]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResidualSumOfSquares
+		dataType: double
+		lineageTag: d6b7dab9-a1ae-5434-9972-6bdc607ca4f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ResidualSumOfSquares]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tRegressaoCusto = calculated
+		mode: import
+		source =
+				LINESTX (
+				    FILTER ( fViagens, fViagens[status] = "Entregue" ),
+				    fViagens[custo_variavel],
+				    fViagens[km_rodado],
+				    fViagens[peso_kg]
+				)
+

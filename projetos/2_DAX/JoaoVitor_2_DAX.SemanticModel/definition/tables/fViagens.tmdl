@@ -1,0 +1,315 @@
+table fViagens
+	lineageTag: 8d700c79-4410-54be-896b-f48deb6cb6f6
+
+	column id_viagem
+		dataType: int64
+		formatString: 0
+		lineageTag: ee5730ac-8b3a-516b-a7e1-d75a321fc31f
+		summarizeBy: none
+		sourceColumn: id_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 519fb9a0-f725-5e8d-9704-bc1ff608732b
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_saida
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: ac54706c-1c21-5668-a973-36cbf3b340b8
+		summarizeBy: none
+		sourceColumn: data_saida
+
+		annotation SummarizationSetBy = Automatic
+
+	column previsao_entrega
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 2c5b207c-4b38-5a1f-a99b-21312b045954
+		summarizeBy: none
+		sourceColumn: previsao_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_entrega
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 65727a78-5309-5400-b80f-bdc7f95d9d1e
+		summarizeBy: none
+		sourceColumn: data_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora_saida
+		dataType: int64
+		formatString: 0
+		lineageTag: c6be5fc8-9bf3-518f-8097-f351792808b8
+		summarizeBy: none
+		sourceColumn: hora_saida
+
+		annotation SummarizationSetBy = Automatic
+
+	column turno
+		dataType: string
+		lineageTag: c95d8258-7cc1-5278-a43d-64624143307e
+		summarizeBy: none
+		sourceColumn: turno
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_veiculo
+		dataType: string
+		lineageTag: 63fcee46-0232-5cde-9edf-f0b3eb2fd293
+		summarizeBy: none
+		sourceColumn: id_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_veiculo
+		dataType: string
+		lineageTag: a226999b-7779-5c36-8025-99f7fbf42566
+		summarizeBy: none
+		sourceColumn: tipo_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_motorista
+		dataType: string
+		lineageTag: 28c7e88a-590c-5895-88b0-78b307182349
+		summarizeBy: none
+		sourceColumn: id_motorista
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cliente
+		dataType: string
+		lineageTag: 8c11a328-312e-5db6-8f18-aba791346937
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_rota
+		dataType: string
+		lineageTag: 30c5867f-a247-53e2-8176-693c098aeb4f
+		summarizeBy: none
+		sourceColumn: id_rota
+
+		annotation SummarizationSetBy = Automatic
+
+	column km_rodado
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 15837898-228b-5ea1-afa5-99aea14995c8
+		summarizeBy: sum
+		sourceColumn: km_rodado
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 13a24345-0571-5c04-b6fc-66094761a282
+		summarizeBy: sum
+		sourceColumn: peso_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_imputado
+		dataType: boolean
+		lineageTag: 5e60784f-eb64-5f41-bcf5-e9d0daedd599
+		summarizeBy: none
+		sourceColumn: peso_imputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column litros_diesel
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a8be25a2-0ea2-53da-80a7-9fde34d7e2d6
+		summarizeBy: sum
+		sourceColumn: litros_diesel
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_frete
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: 9c72646b-cd7f-5a3d-aa92-663102153dd3
+		summarizeBy: sum
+		sourceColumn: valor_frete
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_combustivel
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: 556f43cf-e318-5a28-8d2b-d5223e17c1be
+		summarizeBy: sum
+		sourceColumn: custo_combustivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_pedagio
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: f9363c18-a55c-5222-bdeb-e5a84d41a53a
+		summarizeBy: sum
+		sourceColumn: custo_pedagio
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_variavel
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: f79cd8e6-c74a-5135-ab55-9ca06e4dc655
+		summarizeBy: sum
+		sourceColumn: custo_variavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 3f1d256c-6e21-5bf0-b34e-a1e9058de2a5
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column atraso_horas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b393f294-4f8c-5782-a8ae-40fb84a540a9
+		summarizeBy: sum
+		sourceColumn: atraso_horas
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_prazo
+		dataType: boolean
+		lineageTag: c7f99e50-da27-50d1-a69b-855fb55d7c4e
+		summarizeBy: none
+		sourceColumn: no_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column arquivo_origem
+		dataType: string
+		lineageTag: 868784c4-45a7-56b5-9ec8-45aff28aed09
+		summarizeBy: none
+		sourceColumn: arquivo_origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa de Distância' =
+			SWITCH (
+			    TRUE (),
+			    fViagens[km_rodado] <= 150, "1. Até 150 km",
+			    fViagens[km_rodado] <= 400, "2. 151 a 400 km",
+			    fViagens[km_rodado] <= 800, "3. 401 a 800 km",
+			    "4. Acima de 800 km"
+			)
+		dataType: string
+		lineageTag: 5dee7dad-26ce-5524-88c5-582c595e0a5e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ocupação da Carga %' = DIVIDE ( fViagens[peso_kg], RELATED ( dVeiculo[capacidade_kg] ) )
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 53708f9e-84fe-5038-99ed-36beed04cfa5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Margem da Viagem' = fViagens[valor_frete] - fViagens[custo_variavel]
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: 49f25e11-4ff6-5335-b626-a2693b535b76
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação da Entrega' =
+			SWITCH (
+			    TRUE (),
+			    fViagens[status] <> "Entregue", fViagens[status],
+			    fViagens[atraso_horas] <= 0, "No prazo",
+			    fViagens[atraso_horas] <= RELATED ( dCliente[sla_horas_tolerancia] ), "Atraso dentro da tolerância",
+			    "Atraso fora do SLA"
+			)
+		dataType: string
+		lineageTag: 0a553aec-32d0-5e03-87c0-4d1d38b6a7d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Atrasou (0/1)' = IF ( fViagens[no_prazo] = FALSE (), 1, 0 )
+		dataType: int64
+		formatString: 0
+		lineageTag: b99b7562-a0cf-5252-9da3-a318c699b58f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// faixas de 1 hora para o histograma (só entregas com atraso)
+	column 'Faixa de Atraso (h)' = IF ( fViagens[atraso_horas] > 0, INT ( fViagens[atraso_horas] ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b0c5d1e-7a41-4e1f-9c55-3f6a1b2d8e03
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fViagens = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte    = Viagens_Bruto,
+				    Validas  = Table.SelectRows(Fonte, each not [flag_duplicada] and not [flag_teste]
+				                                           and not [flag_km_invalido] and not [flag_placa_sem_cadastro]),
+				
+				    // peso vazio: imputa a mediana do mesmo tipo de veículo (e marca)
+				    Medianas = Table.Group(Table.SelectRows(Validas, each [peso_kg] <> null), {"tipo_veiculo"},
+				                   {{"mediana_peso", each List.Median([peso_kg]), type number}}),
+				    JoinMed  = Table.NestedJoin(Validas, {"tipo_veiculo"}, Medianas, {"tipo_veiculo"}, "m", JoinKind.LeftOuter),
+				    ExpMed   = Table.ExpandTableColumn(JoinMed, "m", {"mediana_peso"}),
+				    Peso     = Table.AddColumn(ExpMed, "peso_kg_tratado", each if [peso_kg] = null then [mediana_peso] else [peso_kg], type number),
+				
+				    // colunas de negócio
+				    Data     = Table.AddColumn(Peso, "data", each Date.From([data_saida]), type date),
+				    Hora     = Table.AddColumn(Data, "hora_saida", each Time.Hour([data_saida]), Int64.Type),
+				    Turno    = Table.AddColumn(Hora, "turno", each
+				                   if [hora_saida] < 6 then "Madrugada"
+				                   else if [hora_saida] < 12 then "Manhã"
+				                   else if [hora_saida] < 18 then "Tarde"
+				                   else "Noite", type text),
+				    Atraso   = Table.AddColumn(Turno, "atraso_horas", each
+				                   if [data_entrega] = null then null
+				                   else Number.Round(Duration.TotalHours([data_entrega] - [previsao_entrega]), 2), type number),
+				    NoPrazo  = Table.AddColumn(Atraso, "no_prazo", each
+				                   if [atraso_horas] = null then null else [atraso_horas] <= 0, type logical),
+				    CustoVar = Table.AddColumn(NoPrazo, "custo_variavel", each [custo_combustivel] + [custo_pedagio], Currency.Type),
+				
+				    Final    = Table.SelectColumns(CustoVar, {
+				                   "id_viagem", "data", "data_saida", "previsao_entrega", "data_entrega", "hora_saida", "turno",
+				                   "id_veiculo", "tipo_veiculo", "id_motorista", "id_cliente", "id_rota",
+				                   "km_rodado", "peso_kg_tratado", "flag_peso_vazio", "litros_diesel",
+				                   "valor_frete", "custo_combustivel", "custo_pedagio", "custo_variavel",
+				                   "status", "atraso_horas", "no_prazo", "arquivo_origem"}),
+				    Renomear = Table.RenameColumns(Final, {{"peso_kg_tratado", "peso_kg"}, {"flag_peso_vazio", "peso_imputado"}})
+				in
+				    Renomear
+
+	annotation PBI_ResultType = Table
+

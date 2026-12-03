@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "JoaoVitor_2_DAX"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "594d524b-275a-42d7-ab17-42abd995d741"
+  }
+}

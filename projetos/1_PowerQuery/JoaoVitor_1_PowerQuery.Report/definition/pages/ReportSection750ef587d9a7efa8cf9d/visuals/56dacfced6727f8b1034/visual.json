@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "56dacfced6727f8b1034",
+  "position": {
+    "x": 16,
+    "y": 84,
+    "z": 1000,
+    "height": 300,
+    "width": 616,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QualidadeDados"
+                    }
+                  },
+                  "Property": "Regra"
+                }
+              },
+              "queryRef": "QualidadeDados.Regra",
+              "nativeQueryRef": "Regra"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QualidadeDados"
+                    }
+                  },
+                  "Property": "Linhas"
+                }
+              },
+              "queryRef": "QualidadeDados.Linhas",
+              "nativeQueryRef": "Linhas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QualidadeDados"
+                    }
+                  },
+                  "Property": "% do total"
+                }
+              },
+              "queryRef": "QualidadeDados.% do total",
+              "nativeQueryRef": "% do total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QualidadeDados"
+                    }
+                  },
+                  "Property": "Tratamento"
+                }
+              },
+              "queryRef": "QualidadeDados.Tratamento",
+              "nativeQueryRef": "Tratamento"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "QualidadeDados"
+                  }
+                },
+                "Property": "Regra"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Regras de tratamento'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

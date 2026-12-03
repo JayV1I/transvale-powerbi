@@ -1,0 +1,119 @@
+table dCalendario
+	lineageTag: 65cd7dc6-8692-5215-8e30-10ad9d4fb617
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: f8dee244-8fec-5b34-ba21-ffb8cc4f5802
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 4151b713-be35-5759-b5c4-8fb5a3da77d4
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Nº'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eb4d3dc-8c79-5c75-80f6-3a14ec8ecf91
+		summarizeBy: none
+		sourceColumn: Mês Nº
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 91bcbdab-8af1-5e40-93bc-027041445903
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Mês Nº'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano-Mês
+		dataType: string
+		lineageTag: cc873484-591c-5eb8-9ded-b295cc79951a
+		summarizeBy: none
+		sourceColumn: Ano-Mês
+		sortByColumn: 'Ano-Mês Ordem'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano-Mês Ordem'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5670bdee-973e-57e7-b598-32ea45e47023
+		summarizeBy: none
+		sourceColumn: Ano-Mês Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: e3a6e600-dbe8-5b4d-8845-a53e583b2d03
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		dataType: string
+		lineageTag: edaa5a33-19ef-5147-8605-4bc7e6cd2c32
+		summarizeBy: none
+		sourceColumn: Dia da Semana
+		sortByColumn: 'Dia da Semana Nº'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana Nº'
+		dataType: int64
+		formatString: 0
+		lineageTag: 623ac968-7060-544a-935a-f1367ae90483
+		summarizeBy: none
+		sourceColumn: Dia da Semana Nº
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fim de Semana'
+		dataType: boolean
+		lineageTag: 9d17276f-74f2-5216-87ef-e755e2880042
+		summarizeBy: none
+		sourceColumn: Fim de Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Inicio   = #date(2025, 12, 1),
+				    Fim      = #date(2026, 12, 31),
+				    Lista    = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabela   = Table.FromList(Lista, Splitter.SplitByNothing(), {"Data"}),
+				    Tipo     = Table.TransformColumnTypes(Tabela, {{"Data", type date}}),
+				    Ano      = Table.AddColumn(Tipo, "Ano", each Date.Year([Data]), Int64.Type),
+				    MesNum   = Table.AddColumn(Ano, "Mês Nº", each Date.Month([Data]), Int64.Type),
+				    MesNome  = Table.AddColumn(MesNum, "Mês", each Text.Proper(Text.Start(Date.MonthName([Data], "pt-BR"), 3)), type text),
+				    AnoMes   = Table.AddColumn(MesNome, "Ano-Mês", each [Mês] & "/" & Text.End(Text.From([Ano]), 2), type text),
+				    AnoMesNr = Table.AddColumn(AnoMes, "Ano-Mês Ordem", each [Ano] * 100 + [#"Mês Nº"], Int64.Type),
+				    Trim     = Table.AddColumn(AnoMesNr, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Data])), type text),
+				    DiaSem   = Table.AddColumn(Trim, "Dia da Semana", each Text.Proper(Date.DayOfWeekName([Data], "pt-BR")), type text),
+				    DiaSemNr = Table.AddColumn(DiaSem, "Dia da Semana Nº", each Date.DayOfWeek([Data], Day.Monday) + 1, Int64.Type),
+				    FimSem   = Table.AddColumn(DiaSemNr, "Fim de Semana", each [#"Dia da Semana Nº"] >= 6, type logical)
+				in
+				    FimSem
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+relationship e1bc5cb4-f9bf-504d-8c77-9fcc43af16ca
+	fromColumn: fViagens.data
+	toColumn: dCalendario.Data
+
+relationship ff573e7f-913f-50d3-a029-ad2c02c516ef
+	fromColumn: fMetas.data
+	toColumn: dCalendario.Data
+
+relationship c34d9416-098b-533e-bfce-43880bc4966b
+	fromColumn: fViagens.id_veiculo
+	toColumn: dVeiculo.id_veiculo
+
+relationship 613fee44-e0fa-5b7d-8fa1-d7a74018c09b
+	fromColumn: fViagens.id_motorista
+	toColumn: dMotorista.id_motorista
+
+relationship f80e3f81-c9a5-5838-a19d-0bda263cc73e
+	fromColumn: fViagens.id_cliente
+	toColumn: dCliente.id_cliente
+
+relationship 82524b81-3790-5485-9a88-44a4f6411f64
+	fromColumn: fViagens.id_rota
+	toColumn: dRota.id_rota
+
+relationship 8a409e06-5ed8-5dba-a414-85d4398eb06b
+	fromColumn: dCliente.segmento
+	toColumn: dSegmento.segmento
+
+relationship df91b492-bde5-5054-ba6c-84d63e339c14
+	fromColumn: fMetas.segmento
+	toColumn: dSegmento.segmento
+
+relationship fb7c04e6-b31c-501f-ba39-2dd7edc54ca4
+	fromColumn: fOcorrencias.id_viagem
+	toColumn: fViagens.id_viagem
+

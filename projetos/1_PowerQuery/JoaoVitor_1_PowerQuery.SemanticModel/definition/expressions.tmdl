@@ -1,0 +1,143 @@
+expression PastaDados = "C:\Projetos_BI_TransVale\TransVale_dados_brutos" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 557e1479-8731-5627-a5b3-0b75d693f6e6
+	queryGroup: Parâmetros
+
+	annotation PBI_ResultType = Text
+
+expression fnDataHora =
+		// Os sistemas exportam datas em 3 formatos diferentes:
+		// "dd/MM/yyyy HH:mm", "yyyy-MM-dd HH:mm:ss" e "dd-MM-yyyy HH:mm".
+		// A função detecta o formato pela posição do ano, sem depender da
+		// configuração regional do computador.
+		(texto as nullable text) as nullable datetime =>
+		let
+		    s = if texto = null then "" else Text.Trim(texto),
+		    resultado =
+		        if s = "" then null
+		        else
+		            let
+		                partes   = Text.Split(s, " "),
+		                dataTxt  = partes{0},
+		                horaTxt  = if List.Count(partes) > 1 then partes{1} else "00:00",
+		                d        = Text.Split(Text.Replace(dataTxt, "/", "-"), "-"),
+		                anoPrim  = Text.Length(d{0}) = 4,
+		                ano      = Number.From(if anoPrim then d{0} else d{2}),
+		                mes      = Number.From(d{1}),
+		                dia      = Number.From(if anoPrim then d{2} else d{0}),
+		                h        = Text.Split(horaTxt, ":"),
+		                hh       = Number.From(h{0}),
+		                mm       = Number.From(h{1}),
+		                ss       = if List.Count(h) > 2 then Number.From(h{2}) else 0
+		            in
+		                #datetime(ano, mes, dia, hh, mm, ss)
+		in
+		    resultado
+	lineageTag: c525d540-579d-53f1-bd18-4bbb6b020777
+	queryGroup: Funções
+
+	annotation PBI_ResultType = Function
+
+expression fnNumero =
+		// Metade dos arquivos usa vírgula decimal e metade usa ponto.
+		(texto as nullable text) as nullable number =>
+		let
+		    s = if texto = null then "" else Text.Trim(texto),
+		    r = if s = "" then null else Number.From(Text.Replace(s, ",", "."), "en-US")
+		in
+		    r
+	lineageTag: e1f01942-44c0-56ac-8e56-d9e3ea52e7f7
+	queryGroup: Funções
+
+	annotation PBI_ResultType = Function
+
+expression fnPlaca =
+		// "abc-1d23", " ABC1D23 " e "ABC1D23" viram "ABC1D23".
+		(texto as nullable text) as nullable text =>
+		    if texto = null then null
+		    else Text.Upper(Text.Remove(Text.Trim(texto), {"-", " ", "."}))
+	lineageTag: cc4d7d0b-b8a6-5c1a-bdc6-7e30b354c8b3
+	queryGroup: Funções
+
+	annotation PBI_ResultType = Function
+
+expression DeParaClientes =
+		// O sistema de viagens grava o cliente com nomes diferentes.
+		// A chave de junção é o nome em MAIÚSCULAS, sem espaços nas pontas.
+		let
+		    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+		    Aba      = Fonte{[Item = "DePara_Clientes", Kind = "Sheet"]}[Data],
+		    Chave    = Table.AddColumn(Aba, "chave_cliente", each Text.Upper(Text.Trim([nome_no_sistema])), type text),
+		    Sel      = Table.SelectColumns(Chave, {"chave_cliente", "id_cliente"}),
+		    // "zeta varejo" e "ZETA VAREJO" viram a mesma chave: sem o Distinct,
+		    // o merge duplicaria as viagens desses clientes
+		    Unicos   = Table.Distinct(Sel, {"chave_cliente"})
+		in
+		    Unicos
+	lineageTag: 6ed68b9a-6b1f-5833-8899-dac066cd5715
+	queryGroup: Apoio
+
+	annotation PBI_ResultType = Table
+
+expression Viagens_Bruto =
+		// Junta os 12 arquivos mensais, padroniza tipos e marca os problemas
+		// em vez de apagá-los: assim a tabela de qualidade consegue contar.
+		let
+		    Arquivos = Folder.Files(PastaDados & "\viagens"),
+		    SoCsv    = Table.SelectRows(Arquivos, each Text.Lower([Extension]) = ".csv"),
+		    Lidos    = Table.AddColumn(SoCsv, "Dados", each
+		                   Table.TransformColumnNames(
+		                       Table.PromoteHeaders(
+		                           Csv.Document([Content], [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                           [PromoteAllScalars = true]),
+		                       (n) => Text.Replace(n, Character.FromNumber(65279), ""))),  // remove o BOM do cabeçalho
+		    Sel      = Table.SelectColumns(Lidos, {"Name", "Dados"}),
+		    Expand   = Table.ExpandTableColumn(Sel, "Dados",
+		                   {"id_viagem", "data_saida", "previsao_entrega", "data_entrega", "placa", "id_motorista",
+		                    "cliente", "id_rota", "km_rodado", "peso_kg", "valor_frete", "custo_combustivel",
+		                    "custo_pedagio", "litros_diesel", "status"}),
+		    Origem   = Table.RenameColumns(Expand, {{"Name", "arquivo_origem"}}),
+		
+		    // tipos e limpeza de formato
+		    Datas    = Table.TransformColumns(Origem, {
+		                   {"data_saida", fnDataHora, type datetime},
+		                   {"previsao_entrega", fnDataHora, type datetime},
+		                   {"data_entrega", fnDataHora, type datetime}}),
+		    Numeros  = Table.TransformColumns(Datas, {
+		                   {"km_rodado", fnNumero, type number}, {"peso_kg", fnNumero, type number},
+		                   {"valor_frete", fnNumero, Currency.Type}, {"custo_combustivel", fnNumero, Currency.Type},
+		                   {"custo_pedagio", fnNumero, Currency.Type}, {"litros_diesel", fnNumero, type number}}),
+		    Id       = Table.TransformColumnTypes(Numeros, {{"id_viagem", Int64.Type}, {"id_motorista", type text}, {"id_rota", type text}}),
+		    Placa    = Table.TransformColumns(Id, {{"placa", fnPlaca, type text}}),
+		    Status   = Table.TransformColumns(Placa, {{"status", each
+		                   let s = Text.Lower(Text.Trim(_)) in
+		                   if Text.StartsWith(s, "entreg") then "Entregue"
+		                   else if Text.StartsWith(s, "cancel") then "Cancelada"
+		                   else if Text.StartsWith(s, "em tr") then "Em trânsito"
+		                   else "Desconhecido", type text}}),
+		
+		    // cliente: de-para pelo nome padronizado
+		    Chave    = Table.AddColumn(Status, "chave_cliente", each Text.Upper(Text.Trim([cliente])), type text),
+		    JoinCli  = Table.NestedJoin(Chave, {"chave_cliente"}, DeParaClientes, {"chave_cliente"}, "dp", JoinKind.LeftOuter),
+		    ExpCli   = Table.ExpandTableColumn(JoinCli, "dp", {"id_cliente"}),
+		
+		    // veículo: pela placa limpa
+		    JoinVei  = Table.NestedJoin(ExpCli, {"placa"}, dVeiculo, {"placa"}, "vei", JoinKind.LeftOuter),
+		    ExpVei   = Table.ExpandTableColumn(JoinVei, "vei", {"id_veiculo", "tipo"}, {"id_veiculo", "tipo_veiculo"}),
+		
+		    // marcações de qualidade
+		    Indice   = Table.AddIndexColumn(ExpVei, "linha", 1, 1, Int64.Type),
+		    PrimId   = Table.Group(Indice, {"id_viagem"}, {{"primeira_linha", each List.Min([linha]), Int64.Type}}),
+		    JoinDup  = Table.NestedJoin(Indice, {"id_viagem"}, PrimId, {"id_viagem"}, "p", JoinKind.LeftOuter),
+		    ExpDup   = Table.ExpandTableColumn(JoinDup, "p", {"primeira_linha"}),
+		    FDup     = Table.AddColumn(ExpDup, "flag_duplicada", each [linha] <> [primeira_linha], type logical),
+		    FTeste   = Table.AddColumn(FDup, "flag_teste", each [id_cliente] = null, type logical),
+		    FKm      = Table.AddColumn(FTeste, "flag_km_invalido", each [km_rodado] = null or [km_rodado] <= 0, type logical),
+		    FPeso    = Table.AddColumn(FKm, "flag_peso_vazio", each [peso_kg] = null, type logical),
+		    FVei     = Table.AddColumn(FPeso, "flag_placa_sem_cadastro", each [id_veiculo] = null, type logical)
+		in
+		    FVei
+	lineageTag: 1f053959-cb53-5bd0-8c6a-a9d12cf3d06a
+	queryGroup: Apoio
+
+	annotation PBI_ResultType = Table
+

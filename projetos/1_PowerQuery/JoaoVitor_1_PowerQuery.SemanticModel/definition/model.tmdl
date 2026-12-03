@@ -1,0 +1,56 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parâmetros
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Funções
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Apoio
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Dimensões
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Fatos
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Qualidade
+
+	annotation PBI_QueryGroupOrder = 5
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PastaDados", "fnDataHora", "fnNumero", "fnPlaca", "dVeiculo", "dMotorista", "dSegmento", "dCliente", "DeParaClientes", "dRota", "Viagens_Bruto", "fViagens", "fOcorrencias", "fMetas", "dDiesel", "dCalendario", "QualidadeDados", "_Medidas"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table dVeiculo
+ref table dMotorista
+ref table dSegmento
+ref table dCliente
+ref table dRota
+ref table fViagens
+ref table fOcorrencias
+ref table fMetas
+ref table dDiesel
+ref table dCalendario
+ref table QualidadeDados
+ref table tRegressaoCusto
+ref table 'Variação Diesel'
+ref table _Medidas
+
+ref cultureInfo pt-BR
+

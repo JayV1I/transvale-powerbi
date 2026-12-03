@@ -1,0 +1,62 @@
+table fOcorrencias
+	lineageTag: b7eca52c-ac96-5aa3-8f9d-7ea5544fbc15
+
+	column id_viagem
+		dataType: int64
+		formatString: 0
+		lineageTag: f7b187f0-eb60-599a-9428-31cce8bf2590
+		summarizeBy: none
+		sourceColumn: id_viagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: dbdc217f-4a6f-5c9e-b8e5-d75aaf1c38d5
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_registro
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b2e2f9bc-d057-5aaf-a768-6ade169890b9
+		summarizeBy: none
+		sourceColumn: data_registro
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_ocorrencia
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: efdf60bb-fa36-5666-9abd-50aaefc85d63
+		summarizeBy: sum
+		sourceColumn: custo_ocorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fOcorrencias = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte    = Csv.Document(File.Contents(PastaDados & "\ocorrencias.csv"),
+				                   [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cab      = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes    = Table.TransformColumnNames(Cab, each Text.Replace(_, Character.FromNumber(65279), "")),
+				    Tipos    = Table.TransformColumns(Nomes, {
+				                   {"id_viagem", each Number.From(_), Int64.Type},
+				                   {"categoria", Text.Trim, type text},
+				                   {"data_registro", each Date.From(fnDataHora(_)), type date},
+				                   {"custo_ocorrencia", fnNumero, Currency.Type}}),
+				    // só ocorrências de viagens que existem no fato (integridade referencial)
+				    IdsFato  = List.Buffer(fViagens[id_viagem]),
+				    Validas  = Table.SelectRows(Tipos, each List.Contains(IdsFato, [id_viagem]))
+				in
+				    Validas
+
+	annotation PBI_ResultType = Table
+

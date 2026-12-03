@@ -1,0 +1,91 @@
+table dVeiculo
+	lineageTag: d6631daf-f8b1-592c-b390-a60d8bdff333
+
+	column id_veiculo
+		dataType: string
+		lineageTag: ed765d61-f000-5c47-8f72-d7491225a264
+		summarizeBy: none
+		sourceColumn: id_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column placa
+		dataType: string
+		lineageTag: 742581b1-76c3-56cd-9aa2-a5a829555d12
+		summarizeBy: none
+		sourceColumn: placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: cf6ce6a4-fdf5-5612-ac1f-dd312adc5c22
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_fabricacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 45390716-eb2b-54b9-80e6-80730abaf831
+		summarizeBy: none
+		sourceColumn: ano_fabricacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacidade_kg
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de2a4fa-b236-56fc-bb5c-215f3f040650
+		summarizeBy: none
+		sourceColumn: capacidade_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column rastreador
+		dataType: string
+		lineageTag: 588f9733-df69-56b4-90d6-9d28997b22b8
+		summarizeBy: none
+		sourceColumn: rastreador
+
+		annotation SummarizationSetBy = Automatic
+
+	column idade_anos
+		dataType: int64
+		formatString: 0
+		lineageTag: bae52874-6dba-59ca-98c1-943260c28625
+		summarizeBy: none
+		sourceColumn: idade_anos
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_idade
+		dataType: string
+		lineageTag: eed8acaa-2eb7-516e-9731-188c977157d5
+		summarizeBy: none
+		sourceColumn: faixa_idade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dVeiculo = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+				    Aba      = Fonte{[Item = "Veiculos", Kind = "Sheet"]}[Data],
+				    Tipos    = Table.TransformColumnTypes(Aba, {
+				                   {"id_veiculo", type text}, {"placa", type text}, {"tipo", type text},
+				                   {"ano_fabricacao", Int64.Type}, {"capacidade_kg", Int64.Type}, {"rastreador", type text}}),
+				    Placa    = Table.TransformColumns(Tipos, {{"placa", fnPlaca, type text}}),
+				    Idade    = Table.AddColumn(Placa, "idade_anos", each 2026 - [ano_fabricacao], Int64.Type),
+				    Faixa    = Table.AddColumn(Idade, "faixa_idade", each
+				                   if [idade_anos] <= 3 then "0 a 3 anos"
+				                   else if [idade_anos] <= 7 then "4 a 7 anos"
+				                   else "8 anos ou mais", type text)
+				in
+				    Faixa
+
+	annotation PBI_ResultType = Table
+

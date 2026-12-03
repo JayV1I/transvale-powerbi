@@ -1,0 +1,39 @@
+table dDiesel
+	lineageTag: abddd425-4bce-5368-87dd-0d1a5a765fa0
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e2c42d10-bc73-5362-a433-dfeb09e3949f
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_diesel_litro
+		dataType: double
+		formatString: \R\$ #,0.000
+		lineageTag: 2e82fb5b-1cf4-5587-83c8-e22d3a1ce07a
+		summarizeBy: sum
+		sourceColumn: preco_diesel_litro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dDiesel = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte    = Excel.Workbook(File.Contents(PastaDados & "\cadastros_transvale.xlsx"), true),
+				    Aba      = Fonte{[Item = "Preco_Diesel", Kind = "Sheet"]}[Data],
+				    Data     = Table.AddColumn(Aba, "data", each
+				                   #date(Number.From(Text.Start([mes], 4)), Number.From(Text.End([mes], 2)), 1), type date),
+				    Tipos    = Table.TransformColumnTypes(Data, {{"preco_diesel_litro", type number}}),
+				    Sel      = Table.SelectColumns(Tipos, {"data", "preco_diesel_litro"})
+				in
+				    Sel
+
+	annotation PBI_ResultType = Table
+

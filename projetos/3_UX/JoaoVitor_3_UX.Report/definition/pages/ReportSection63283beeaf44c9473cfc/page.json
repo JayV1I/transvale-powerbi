@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection63283beeaf44c9473cfc",
+  "displayName": "Operação",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "2e27d721db2e4cbd505c",
+    "type": "Default",
+    "parameters": []
+  }
+}
